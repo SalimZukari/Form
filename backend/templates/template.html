@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Template page</title>
+    <link rel="stylesheet" href="../static/styles.css">
+</head>
+<body>
+    <div class="bt">
+        <a href="/download_csv" class="btn">Download CSV</a>
+    </div>
+    <table class="my-table">
+        <thead>
+            <tr>
+                {% for column in columns %}
+                <th>{{column}}</th>
+                {%endfor %}
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in data %}
+            <tr>
+                {% for cell in row %}
+                    <td>{{cell}}</td>
+                {% endfor %}
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    </div>
+    <div class="Charts">
+        <div class="Chart">
+            <h2>Gender Chart</h2>
+            <img src="data:image/png;base64,{{ gender_chart }}" alt="Gender Chart">
+        </div>
+        
+        <div class="Chart">
+            <h2>Color Chart</h2>
+            <img src="data:image/png;base64,{{ color_chart }}" alt="Color Chart">
+        </div>
+        
+        <div class="Chart">
+            <h2>Workout Chart</h2>
+            <img src="data:image/png;base64,{{ workout_chart }}" alt="Workout Chart">
+        </div>
+    </div>
+    
+</body>
+</html>
